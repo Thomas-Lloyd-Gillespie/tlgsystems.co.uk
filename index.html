@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TLG Systems | AI that can be checked</title>
+<meta name="description" content="TLG Systems builds AI products and tests them in the open: document checks, independent tests of AI tools, a private assistant in development, and custom builds. Each one is shown with its status and the evidence behind it.">
+<link rel="canonical" href="https://tlgsystems.co.uk/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TLG Systems | AI that can be checked">
+<meta property="og:description" content="AI products built and tested in the open, each shown with its status and the evidence behind it.">
+<meta property="og:url" content="https://tlgsystems.co.uk/">
+<meta name="theme-color" content="#0b1426">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1426'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%237a95ff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<!--
+  TLG Systems site. One file, no build step, no scripts.
+
+  HOW TO ADD A PRODUCT (about ten minutes)
+  1. Copy the block between "PRODUCT CARD: copy from here" and "copy to here" in the Products section.
+  2. Paste it after the last card. Change the number, the icon, the name and the paragraphs.
+  3. Pick one status chip from this list and use its class and its exact words:
+       class="chip live"      Working. Free trial open
+       class="chip live"      Offer open
+       class="chip dev"       In development        (say what exists)
+       class="chip neutral"   Scoped on request
+       class="chip neutral"   Experiment            (add the end date, for example "Experiment, ends 28 Feb 2027")
+       class="chip retired"   Retired               (add the month, and move the card to a Retired section)
+  4. Every figure needs its limits beside it. If there is no test yet, say so.
+  5. Add the product to the footer list.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --navy-950: #070d1a;
+    --navy-900: #0b1426;
+    --navy-800: #101c36;
+    --navy-700: #1b2a4a;
+    --ink: #0f172a;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-300: #b6c0d2;
+    --mist-50: #f6f8fb;
+    --mist-100: #eef2f7;
+    --mist-200: #e2e8f0;
+    --white: #ffffff;
+    --cobalt: #2f5bff;
+    --cobalt-700: #2145d6;
+    --cobalt-100: #e9eeff;
+    --cobalt-on-dark: #8fa6ff;
+    --verify: #0c7f59;
+    --verify-bg: #e2f5ec;
+    --flag: #b4550f;
+    --flag-bg: #fdeedd;
+    --sans: "Albert Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    --wrap: 1180px;
+    --radius: 16px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--white);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  section[id] { scroll-margin-top: 88px; }
+  :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--wrap);
+    margin-inline: auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+
+  /* Utility bar */
+  .util { background: var(--navy-950); color: var(--slate-300); font-size: 13px; }
+  .util .wrap { display: flex; justify-content: space-between; gap: 16px; padding-block: 8px; }
+  .util a { text-decoration: none; }
+  .util a:hover { color: var(--white); }
+
+  /* Nav */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: saturate(160%) blur(12px);
+    backdrop-filter: saturate(160%) blur(12px);
+    border-bottom: 1px solid var(--mist-200);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; color: var(--navy-900); }
+  .brand svg { width: 30px; height: 30px; flex: none; }
+  .links { display: flex; gap: 30px; }
+  .links a { text-decoration: none; font-weight: 500; font-size: 15.5px; color: var(--slate-700); padding-block: 6px; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+  .links a:hover { color: var(--cobalt-700); border-color: var(--cobalt); }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .menu { display: none; position: relative; }
+  .menu summary { list-style: none; cursor: pointer; font-weight: 600; font-size: 15px; padding: 9px 14px; border: 1px solid var(--mist-200); border-radius: 999px; color: var(--slate-700); }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu-panel { position: absolute; right: 0; top: calc(100% + 10px); min-width: 210px; background: var(--white); border: 1px solid var(--mist-200); border-radius: 14px; box-shadow: 0 18px 40px rgba(11, 20, 38, 0.16); padding: 8px; display: grid; }
+  .menu-panel a { text-decoration: none; padding: 10px 12px; border-radius: 8px; font-weight: 500; color: var(--slate-700); }
+  .menu-panel a:hover { background: var(--mist-100); color: var(--cobalt-700); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 22px; border-radius: 999px;
+    font-family: var(--sans); font-weight: 600; font-size: 15.5px; line-height: 1.2;
+    text-decoration: none; border: 1.5px solid transparent;
+    transition: background .18s, color .18s, border-color .18s, transform .18s;
+  }
+  .btn .arr { display: inline-block; transition: transform .18s; }
+  .btn:hover .arr { transform: translateX(4px); }
+  .btn.primary { background: var(--cobalt); color: var(--white); }
+  .btn.primary:hover { background: var(--cobalt-700); }
+  .btn.ghost { border-color: rgba(255, 255, 255, 0.38); color: var(--white); }
+  .btn.ghost:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.08); }
+  .btn.light { background: var(--white); color: var(--navy-900); }
+  .btn.light:hover { background: var(--cobalt-100); }
+  .btn.small { padding: 10px 18px; font-size: 14.5px; }
+
+  /* Shared type */
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cobalt-700); }
+  .on-dark .eyebrow { color: var(--cobalt-on-dark); }
+  h2 { font-weight: 300; font-size: clamp(1.9rem, 3.7vw, 2.9rem); line-height: 1.14; letter-spacing: -0.02em; text-wrap: balance; }
+  .lede { font-size: clamp(1.05rem, 1.5vw, 1.2rem); color: var(--slate-600); max-width: 62ch; }
+  .on-dark .lede { color: var(--slate-300); }
+  .band { padding-block: clamp(64px, 9vw, 112px); }
+  .band.mist { background: var(--mist-50); }
+  .band.dark { background: var(--navy-900); color: var(--white); }
+  .head { display: grid; gap: 14px; margin-bottom: clamp(32px, 5vw, 56px); }
+  .head.center { text-align: center; justify-items: center; }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; color: var(--white);
+    background:
+      radial-gradient(900px 520px at 82% 8%, rgba(47, 91, 255, 0.42), transparent 62%),
+      radial-gradient(700px 480px at 8% 110%, rgba(47, 91, 255, 0.22), transparent 60%),
+      linear-gradient(160deg, #070d1a 0%, #0b1730 52%, #0e2350 100%);
+  }
+  .waves { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .waves g { animation: drift 16s ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-46px, 10px, 0); } }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding-block: clamp(64px, 9vw, 120px); }
+  .hero h1 { font-weight: 300; font-size: clamp(2.7rem, 6.2vw, 4.9rem); line-height: 1.04; letter-spacing: -0.03em; margin-block: 18px 22px; text-wrap: balance; }
+  .hero h1 em { font-style: normal; color: var(--cobalt-on-dark); }
+  .hero .lede { color: #d5dcec; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .rise { opacity: 0; transform: translateY(14px); animation: rise .7s cubic-bezier(.2, .7, .2, 1) forwards; }
+  .rise.d1 { animation-delay: .08s; } .rise.d2 { animation-delay: .18s; } .rise.d3 { animation-delay: .28s; } .rise.d4 { animation-delay: .42s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  /* Receipt card in the hero */
+  .receipt { background: var(--white); color: var(--ink); border-radius: 18px; box-shadow: 0 30px 70px rgba(3, 8, 20, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08); overflow: hidden; }
+  .receipt-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 22px; background: var(--mist-50); border-bottom: 1px solid var(--mist-200); font-family: var(--mono); font-size: 12px; color: var(--slate-500); }
+  .receipt dl { padding: 6px 22px 10px; }
+  .receipt .row { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 14px; padding-block: 15px; border-bottom: 1px solid var(--mist-100); }
+  .receipt .row:last-child { border-bottom: 0; }
+  .receipt dt { font-size: 13px; font-weight: 600; color: var(--slate-500); padding-top: 2px; }
+  .receipt dd { font-size: 16px; line-height: 1.45; }
+  .receipt dd.quote { font-style: italic; }
+  .tag { display: inline-block; font-family: var(--sans); font-style: normal; font-size: 12.5px; font-weight: 700; padding: 2px 9px; border-radius: 6px; margin-right: 8px; white-space: nowrap; }
+  .tag.flag { background: var(--flag-bg); color: var(--flag); }
+  .tag.ok { background: var(--verify-bg); color: var(--verify); }
+  .receipt-foot { padding: 12px 22px; background: var(--navy-900); color: var(--slate-300); font-size: 13px; }
+
+  /* Products */
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .card { display: flex; flex-direction: column; gap: 14px; background: var(--white); border: 1px solid var(--mist-200); border-radius: var(--radius); padding: clamp(22px, 3vw, 32px); transition: transform .2s, box-shadow .2s, border-color .2s; }
+  .card:hover { transform: translateY(-4px); border-color: #c5d0ff; box-shadow: 0 22px 48px rgba(15, 23, 42, 0.10); }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .icon { width: 48px; height: 48px; border-radius: 12px; background: var(--cobalt-100); color: var(--cobalt-700); display: grid; place-items: center; flex: none; }
+  .icon svg { width: 24px; height: 24px; }
+  .num { font-family: var(--mono); font-size: 13px; color: var(--slate-500); }
+  .card h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
+  .card p { color: var(--slate-700); }
+  .card .note { font-size: 15px; color: var(--slate-500); border-left: 2px solid var(--mist-200); padding-left: 14px; }
+  .card .more { margin-top: auto; padding-top: 6px; font-weight: 600; font-size: 15.5px; color: var(--cobalt-700); text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
+  .card .more .arr { transition: transform .18s; }
+  .card .more:hover .arr { transform: translateX(4px); }
+  .card .more.plain { color: var(--slate-600); }
+  .chip { display: inline-block; align-self: flex-start; font-size: 13px; font-weight: 600; line-height: 1.35; padding: 4px 11px; border-radius: 999px; }
+  .chip.live { background: var(--verify-bg); color: var(--verify); }
+  .chip.dev { background: var(--flag-bg); color: var(--flag); }
+  .chip.neutral { background: var(--mist-100); color: var(--slate-600); }
+  .chip.retired { background: var(--mist-100); color: var(--slate-500); text-decoration: line-through; }
+
+  /* Evidence */
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
+  .stat { border-top: 1px solid rgba(255, 255, 255, 0.18); padding-top: 22px; }
+  .stat b { display: block; font-weight: 300; font-size: clamp(2.8rem, 5.6vw, 4.4rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .stat b span { font-size: 0.42em; color: var(--cobalt-on-dark); letter-spacing: 0; margin-inline: 0.22em; }
+  .stat p { margin-top: 14px; color: var(--slate-300); font-size: 16px; }
+  .limits { margin-top: clamp(32px, 5vw, 52px); border-left: 3px solid var(--cobalt); padding: 4px 0 4px 20px; color: #dbe2f0; max-width: 78ch; }
+
+  /* How we work */
+  .split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+  .split .head { margin-bottom: 0; }
+  .steps { display: grid; gap: 26px; }
+  .steps li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 18px; align-items: start; }
+  .steps .n { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--mist-200); background: var(--white); display: grid; place-items: center; font-family: var(--mono); font-size: 14px; color: var(--cobalt-700); }
+  .steps h3 { font-size: 1.2rem; font-weight: 600; line-height: 1.3; }
+  .steps p { color: var(--slate-600); margin-top: 6px; }
+
+  /* Lab */
+  .lab { border-top: 1px solid var(--mist-200); }
+  .lab li { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr) auto; gap: 20px; align-items: baseline; padding-block: 20px; border-bottom: 1px solid var(--mist-200); }
+  .lab .name { font-weight: 600; font-size: 1.1rem; }
+  .lab .name a { text-decoration: none; border-bottom: 1.5px solid #c5d0ff; transition: color .15s, border-color .15s; }
+  .lab .name a:hover { color: var(--cobalt-700); border-color: var(--cobalt); }
+  .lab p { color: var(--slate-600); }
+
+  /* Not claimed */
+  .plain-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .plain-list li { border: 1px solid var(--mist-200); border-radius: var(--radius); padding: 24px; color: var(--slate-700); background: var(--white); }
+  .plain-list li b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 6px; }
+
+  /* Services and prices */
+  .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .service { border-top: 2px solid var(--navy-900); padding-top: 18px; }
+  .service h3 { font-size: 1.2rem; font-weight: 600; }
+  .service p { color: var(--slate-600); margin-top: 6px; }
+  .prices { background: var(--white); border: 1px solid var(--mist-200); border-radius: var(--radius); padding: 8px clamp(18px, 3vw, 32px); }
+  .prices li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding-block: 17px; border-bottom: 1px solid var(--mist-100); }
+  .prices li:last-child { border-bottom: 0; }
+  .prices span { color: var(--slate-700); }
+  .prices b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fine { margin-top: 16px; font-size: 15px; color: var(--slate-500); }
+
+  /* Contact band */
+  .contact { background: linear-gradient(120deg, #1d3fd0 0%, #2f5bff 45%, #12265c 100%); color: var(--white); }
+  .contact .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 32px; align-items: center; padding-block: clamp(56px, 8vw, 96px); }
+  .contact h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+  .contact p { color: #e3e9ff; margin-top: 14px; max-width: 54ch; }
+  .contact .who { justify-self: end; text-align: right; display: grid; gap: 12px; justify-items: end; }
+  .contact .addr { font-family: var(--mono); font-size: 15px; color: #e3e9ff; user-select: all; }
+
+  /* Footer */
+  footer { background: var(--navy-950); color: var(--slate-300); font-size: 15px; }
+  .foot { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 36px; padding-block: 56px 36px; }
+  .foot .brand { color: var(--white); }
+  .foot p { margin-top: 14px; max-width: 40ch; }
+  .foot h4 { margin: 0 0 12px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); font-weight: 600; }
+  .foot li { margin-bottom: 8px; }
+  .foot a { text-decoration: none; }
+  .foot a:hover { color: var(--white); text-decoration: underline; }
+  .legal { border-top: 1px solid rgba(255, 255, 255, 0.12); padding-block: 22px 34px; font-size: 13.5px; color: #8e9bb3; display: grid; gap: 6px; }
+
+  /* Narrow screens */
+  @media (max-width: 980px) {
+    .links { display: none; }
+    .menu { display: block; }
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+    .split { grid-template-columns: minmax(0, 1fr); }
+    .contact .wrap { grid-template-columns: minmax(0, 1fr); }
+    .contact .who { justify-self: start; text-align: left; justify-items: start; }
+    .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .util .hide-s { display: none; }
+    .cards, .stats, .plain-list, .services { grid-template-columns: minmax(0, 1fr); }
+    .lab li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .lab .chip { justify-self: start; }
+    .receipt .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .prices li { flex-direction: column; gap: 2px; }
+    .nav .btn { display: none; }
+  }
+  @media (max-width: 520px) {
+    .foot { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rise { animation: none; opacity: 1; transform: none; }
+    .waves g { animation: none; }
+    .card, .btn, .btn .arr { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="util">
+  <div class="wrap">
+    <span>Applied AI, built and tested in the UK</span>
+    <span class="hide-s"><a href="mailto:thomas@tlgsystems.co.uk">thomas@tlgsystems.co.uk</a></span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="TLG Systems, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0b1426"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#7a95ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      TLG Systems
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#products">Products</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#how">How we work</a>
+      <a href="#lab">Lab</a>
+      <a href="#services">Services</a>
+      <a href="#prices">Prices</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn primary small" href="#contact">Get in touch <span class="arr" aria-hidden="true">&rarr;</span></a>
+      <details class="menu">
+        <summary>Menu</summary>
+        <div class="menu-panel">
+          <a href="#products">Products</a>
+          <a href="#evidence">Evidence</a>
+          <a href="#how">How we work</a>
+          <a href="#lab">Lab</a>
+          <a href="#services">Services</a>
+          <a href="#prices">Prices</a>
+          <a href="#contact">Get in touch</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero on-dark">
+    <svg class="waves" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="wv" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#2f5bff" stop-opacity="0"/>
+          <stop offset="0.35" stop-color="#6f8cff"/>
+          <stop offset="1" stop-color="#b9c8ff" stop-opacity="0.2"/>
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#wv)" stroke-width="1.2">
+        <path d="M-80 170 C 240 40 560 320 880 180 S 1400 0 1720 100" opacity="0.12"/>
+        <path d="M-80 196 C 240 72 560 341 880 206 S 1400 33 1720 126" opacity="0.15"/>
+        <path d="M-80 222 C 240 104 560 362 880 232 S 1400 66 1720 152" opacity="0.18"/>
+        <path d="M-80 248 C 240 136 560 383 880 258 S 1400 99 1720 178" opacity="0.21"/>
+        <path d="M-80 274 C 240 168 560 404 880 284 S 1400 132 1720 204" opacity="0.24"/>
+        <path d="M-80 300 C 240 200 560 425 880 310 S 1400 165 1720 230" opacity="0.27"/>
+        <path d="M-80 326 C 240 232 560 446 880 336 S 1400 198 1720 256" opacity="0.30"/>
+        <path d="M-80 352 C 240 264 560 467 880 362 S 1400 231 1720 282" opacity="0.33"/>
+        <path d="M-80 378 C 240 296 560 488 880 388 S 1400 264 1720 308" opacity="0.36"/>
+        <path d="M-80 404 C 240 328 560 509 880 414 S 1400 297 1720 334" opacity="0.39"/>
+        <path d="M-80 430 C 240 360 560 530 880 440 S 1400 330 1720 360" opacity="0.42"/>
+        <path d="M-80 456 C 240 392 560 551 880 466 S 1400 363 1720 386" opacity="0.45"/>
+        <path d="M-80 482 C 240 424 560 572 880 492 S 1400 396 1720 412" opacity="0.48"/>
+        <path d="M-80 508 C 240 456 560 593 880 518 S 1400 429 1720 438" opacity="0.51"/>
+        <path d="M-80 534 C 240 488 560 614 880 544 S 1400 462 1720 464" opacity="0.54"/>
+        <path d="M-80 560 C 240 520 560 635 880 570 S 1400 495 1720 490" opacity="0.57"/>
+        <path d="M-80 586 C 240 552 560 656 880 596 S 1400 528 1720 516" opacity="0.60"/>
+        <path d="M-80 612 C 240 584 560 677 880 622 S 1400 561 1720 542" opacity="0.60"/>
+      </g>
+    </svg>
+    <div class="wrap">
+      <div>
+        <p class="eyebrow rise">TLG Systems</p>
+        <h1 class="rise d1">AI that can be <em>checked.</em></h1>
+        <p class="lede rise d2">TLG Systems builds AI products and tests them in the open. Each one starts as an experiment with real users, and the ones that earn real use are kept. Every product is shown with its status and the evidence behind it.</p>
+        <div class="cta rise d3">
+          <a class="btn primary" href="#products">See the products <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="receipt rise d4" aria-label="One line of a receipt, from a made-up test case">
+        <div class="receipt-top"><span>One line of a receipt</span><span>Made-up test case, public VAT guidance</span></div>
+        <dl>
+          <div class="row"><dt>The AI wrote</dt><dd>HMRC will charge you a penalty.</dd></div>
+          <div class="row"><dt>The source says</dt><dd class="quote">&ldquo;You might need to pay a penalty&rdquo;</dd></div>
+          <div class="row"><dt>Finding</dt><dd><span class="tag flag">Overstated</span>The document states as certain what the guidance states as possible.</dd></div>
+          <div class="row"><dt>Quote check</dt><dd><span class="tag ok">Verified</span>The quote was found word for word in the source, by code.</dd></div>
+        </dl>
+        <div class="receipt-foot">receipts gives you the evidence for every finding, not a score.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band mist" id="products">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Products</p>
+        <h2>Four products, each shown with its status</h2>
+        <p class="lede">Nothing here is described as more finished than it is. Where there is a test, the figures sit next to their limits.</p>
+      </div>
+
+      <div class="cards">
+
+        <!-- PRODUCT CARD: copy from here -->
+        <article class="card">
+          <div class="card-top">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M9.5 14.5l2 2 4-4.5"/></svg></span>
+            <span class="num">01</span>
+          </div>
+          <span class="chip live">Working. Free trial open</span>
+          <h3>receipts</h3>
+          <p>Checks a document your AI tool wrote against the records it was written from. Every claim is marked supported, contradicted, unsupported or overstated, with the quote from your records beside it. Code verifies that every quote is really in the record.</p>
+          <p class="note">Sealed test on 16 unseen made-up cases, with errors planted by an AI. Four runs found 117, 118, 118 and 117 of 118, and none of 149 correct passages were flagged. Not yet tested on errors planted by a person, on real documents or by a third party.</p>
+          <a class="more" href="mailto:thomas@tlgsystems.co.uk?subject=receipts%20free%20trial">Free trial: up to ten AI-drafted documents, written from made-up client records <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </article>
+        <!-- copy to here -->
+
+        <article class="card">
+          <div class="card-top">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <span class="num">02</span>
+          </div>
+          <span class="chip live">Offer open</span>
+          <h3>Independent test for AI drafting tools</h3>
+          <p>For firms that sell or buy an AI drafting tool. The tool is run on 12 made-up cases and every claim in its drafts is checked against the records. You get a written report with its limits.</p>
+          <p class="note">When the supplier changes its model, the same cases can be run again.</p>
+          <a class="more" href="mailto:thomas@tlgsystems.co.uk?subject=Independent%20test%3A%20the%20two-page%20brief">Ask for the two-page brief <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3"/><path d="M5 11h14v9H5z"/><path d="M12 15v2"/></svg></span>
+            <span class="num">03</span>
+          </div>
+          <span class="chip dev">In development, with a first working example tested on public documents</span>
+          <h3>Private assistant</h3>
+          <p>Answers questions from a firm's own documents, on the firm's own machine. Each answer comes with a quote, and code checks the quote is really in the documents.</p>
+          <p class="note">The first example ran on a laptop over two short public tax texts. It is too small to count as a result.</p>
+          <a class="more plain" href="mailto:thomas@tlgsystems.co.uk?subject=Private%20assistant%3A%20follow%20the%20tests">Not for sale yet. Ask to follow the tests <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><path d="M14 5v4"/><path d="M4 17h4"/><path d="M12 17h8"/><path d="M8 15v4"/></svg></span>
+            <span class="num">04</span>
+          </div>
+          <span class="chip neutral">Scoped on request</span>
+          <h3>Custom AI builds</h3>
+          <p>A small assistant or drafting tool for one task, on your own documents, delivered with a test set and a written result.</p>
+          <p class="note">Every build starts with a scoping session, so the task and the test are agreed before any work begins.</p>
+          <a class="more" href="mailto:thomas@tlgsystems.co.uk?subject=Scoping%20session">Start with a scoping session <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark on-dark" id="evidence">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">receipts: evidence so far</p>
+        <h2>What the tests show, with their limits</h2>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>117<span>of</span>118</b><p>planted errors found in 16 unseen made-up advice cases. Four runs gave 117, 118, 118 and 117.</p></div>
+        <div class="stat"><b>0<span>of</span>149</b><p>correct passages flagged in the same test.</p></div>
+        <div class="stat"><b>36<span>of</span>96</b><p>clean outputs flagged by an earlier version. Severity grading was added because of that.</p></div>
+      </div>
+      <p class="limits">Every case was made up and every error was planted by an AI. A test with errors planted by a professional is the next step. The method comes from the founder's MSc dissertation at King's College London, awarded a Distinction, on how auditable AI financial reasoning is.</p>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap split">
+      <div class="head">
+        <p class="eyebrow">How we work</p>
+        <h2>Products have to earn their place</h2>
+        <p class="lede">TLG Systems would sooner show a small result with its limits than a large claim without them.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="n">01</span><div><h3>Every product starts as an experiment</h3><p>Each one has a named tester, a measure of real use and an end date.</p></div></li>
+        <li><span class="n">02</span><div><h3>Results are published with their limits</h3><p>What the cases were, who planted the errors, and how many runs there were.</p></div></li>
+        <li><span class="n">03</span><div><h3>What does not earn real use is retired</h3><p>Retired products are listed here as retired.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band mist" id="lab">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Lab</p>
+        <h2>Public work and work in progress</h2>
+        <p class="lede">Nothing in the lab is for sale.</p>
+      </div>
+      <ul class="lab">
+        <li>
+          <span class="name"><a href="https://argusassurancelab.com">ARGUS</a></span>
+          <p>The working artefact from an MSc dissertation on assuring financial AI.</p>
+          <span class="chip neutral">Live</span>
+        </li>
+        <li>
+          <span class="name"><a href="https://github.com/Thomas-Lloyd-Gillespie/advice-file-bench">advice-file-bench</a></span>
+          <p>A public benchmark of made-up advice files: 26 graded tasks on six fictional client cases.</p>
+          <span class="chip neutral">Public</span>
+        </li>
+        <li>
+          <span class="name"><a href="https://github.com/Thomas-Lloyd-Gillespie/agent-reliability-lab">agent-reliability-lab</a></span>
+          <p>A public test harness for coding agents, judged by hidden tests. One baseline run so far, and no findings yet.</p>
+          <span class="chip neutral">Public</span>
+        </li>
+        <li>
+          <span class="name">Fine-tuning</span>
+          <p>A fine-tuning worked example is planned; results will be published whatever they show.</p>
+          <span class="chip neutral">Planned</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="limits">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Plain terms</p>
+        <h2>What TLG Systems does not claim</h2>
+      </div>
+      <ul class="plain-list">
+        <li><b>Not advice, not sign-off</b>A check is a second pair of eyes. It is not regulated advice and it is not a compliance sign-off.</li>
+        <li><b>Made-up cases so far</b>The results above come from made-up cases, not from client files.</li>
+        <li><b>No real client files yet</b>For now, TLG Systems works only with made-up documents. The model provider keeps inputs for 30 days by default, and every customer is told that in writing.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band mist" id="services">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Services</p>
+        <h2>Help with the AI you already use</h2>
+      </div>
+      <div class="services">
+        <div class="service"><h3>AI review</h3><p>A fixed-price review of where your firm uses or could use AI, what could go wrong, and what to test first.</p></div>
+        <div class="service"><h3>Talks and workshops</h3><p>On checking what an AI tells you.</p></div>
+        <div class="service"><h3>Evaluation contracts</h3><p>Designing and running tests of AI systems for other teams.</p></div>
+      </div>
+
+      <div class="head" id="prices" style="margin-top: clamp(56px, 8vw, 96px); scroll-margin-top: 88px;">
+        <p class="eyebrow">Prices</p>
+        <h2>Fixed prices, shown up front</h2>
+      </div>
+      <ul class="prices">
+        <li><span>Document check, pilot of 20 documents</span><b>&pound;900</b></li>
+        <li><span>Document checks, up to 15 a month</span><b>&pound;600 a month</b></li>
+        <li><span>Independent test of an AI tool, with a written report</span><b>&pound;2,500</b></li>
+        <li><span>Re-test after a model change</span><b>&pound;750</b></li>
+        <li><span>Scoping session for a build</span><b>&pound;350</b></li>
+        <li><span>Pilot build for one task, with a test set</span><b>&pound;3,500</b></li>
+        <li><span>AI review for a firm</span><b>&pound;750</b></li>
+      </ul>
+      <p class="fine">The receipts trial is free. Other work is quoted after a conversation.</p>
+    </div>
+  </section>
+
+  <section class="contact on-dark" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Have an AI tool, or a document one wrote, that you want checked?</h2>
+        <p>Email the founder, Thomas Lloyd-Gillespie. You will get a reply from a person, and a straight answer on whether TLG Systems can help.</p>
+      </div>
+      <div class="who">
+        <a class="btn light" href="mailto:thomas@tlgsystems.co.uk">Email Thomas <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <span class="addr">thomas@tlgsystems.co.uk</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#16233f"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#7a95ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        TLG Systems
+      </a>
+      <p>A UK applied AI company. It builds AI products, tests them in the open and keeps the ones that earn real use.</p>
+    </div>
+    <div>
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#products">receipts</a></li>
+        <li><a href="#products">Independent test</a></li>
+        <li><a href="#products">Private assistant</a></li>
+        <li><a href="#products">Custom AI builds</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Lab</h4>
+      <ul>
+        <li><a href="https://argusassurancelab.com">ARGUS</a></li>
+        <li><a href="https://github.com/Thomas-Lloyd-Gillespie/advice-file-bench">advice-file-bench</a></li>
+        <li><a href="https://github.com/Thomas-Lloyd-Gillespie/agent-reliability-lab">agent-reliability-lab</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#how">How we work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#prices">Prices</a></li>
+        <li><a href="mailto:thomas@tlgsystems.co.uk">thomas@tlgsystems.co.uk</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <span>TLG Systems Ltd. Registered in England and Wales, company number 17181330. Registered office: 128 City Road, London, EC1V 2NX.</span>
+    <span>Registered with the Information Commissioner's Office. This site sets no cookies and uses no analytics.</span>
+    <span>&copy; 2026 TLG Systems Ltd</span>
+  </div>
+</footer>
+
+</body>
+</html>
